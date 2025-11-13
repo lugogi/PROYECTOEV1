@@ -167,8 +167,8 @@ function mostrarMapa($mapa) {
 
 function aplicarImpactos($mapa, $impactos) {      // Recorre cada impacto
     foreach ($impactos as $impacto) {             // Cada impacto tiene formato [fila, columna]
-        $fila = $impacto[0];
-        $columna = $impacto[1];
+        $fila = $impacto[0];  
+        $columna = $impacto[1];  
 
         if ($mapa[$fila][$columna] == "C") {     // Si en esa posición hay un corral ("C"), se convierte en "Q"
             $mapa[$fila][$columna] = "Q";
@@ -181,9 +181,9 @@ function contarCabrasAfectadas($mapa) {           // Cuenta las cabras afectadas
     $cabrasPorCelda = 3000;                       // Cada celda "Q" representa 3000 cabras
     $totalCabras = 0;                             // Inicializa el contador de cabras afectadas
 
-    foreach ($mapa as $fila) {
-        foreach ($fila as $celda) {
-            if ($celda == "Q") {
+    foreach ($mapa as $fila) {              // Recorre cada fila del mapa
+        foreach ($fila as $celda) {       // Recorre cada celda de la fila
+            if ($celda == "Q") {              // Si la celda es un corral afectado ("Q")
                 $totalCabras += $cabrasPorCelda;  // Solo si la celda/corral esta afectada ("Q"), suma las cabras afectadas
             }
         }
@@ -238,17 +238,17 @@ function contarAtmosferaTotal($mapa) {
     return $total;                          // Devuelve el total de atmósfera
 }
 
-function contarAtmosferaAfectada($mapa, $mapaOriginal) {  
-    $total = 0;
+function contarAtmosferaAfectada($mapa, $mapaOriginal) {    
+    $total = 0;                           // Contador de celdas de atmósfera afectada
     for ($i = 0; $i < count($mapa); $i++) {  // Recorre cada fila
         for ($j = 0; $j < count($mapa[$i]); $j++) {  // Recorre cada columna
             // Solo contamos si originalmente era atmósfera y ahora está afectada
-            if ($mapaOriginal[$i][$j] == "~" && $mapa[$i][$j] == "S") {  //
-                $total++;
+            if ($mapaOriginal[$i][$j] == "~" && $mapa[$i][$j] == "S") {  // Si la celda era atmósfera y ahora está afectada Incrementa el contador
+                $total++;                 
             }
         }
     }
-    return $total;
+    return $total;                        // Devuelve el total de atmósfera afectada
 }
 
 function calcularRecaudacion($atmTotal, $atmAfectada) {
@@ -258,8 +258,8 @@ function calcularRecaudacion($atmTotal, $atmAfectada) {
 
     // Calculamos la fracción afectada y la recaudación
     $fraccion = $atmAfectada / $atmTotal;    // Parte de atmósfera afectada
-    $toneladasAprovechadas = $toneladasTotales * $fraccion;
-    $recaudacion = $toneladasAprovechadas * $kgPorTonelada * $eurosPorKg;
+    $toneladasAprovechadas = $toneladasTotales * $fraccion;  // Toneladas de peces aprovechadas
+    $recaudacion = $toneladasAprovechadas * $kgPorTonelada * $eurosPorKg;  // Recaudación en euros
 
     return $recaudacion;                     // Devuelve la recaudación en euros
 }
@@ -303,14 +303,14 @@ echo "<br>";
 echo "<strong>💸 Coste total de la limpieza:  </strong>";
 echo $costeTotal . " $<br>";
 
-$atmTotal = contarAtmosferaTotal($capraMajoris);
-$atmAfectada = contarAtmosferaAfectada($mapaDaños, $capraMajoris);
+$atmTotal = contarAtmosferaTotal($capraMajoris);         //contar atmósfera total
+$atmAfectada = contarAtmosferaAfectada($mapaDaños, $capraMajoris);  //contar atmósfera afectada
 
 echo "<br><strong> Atmosfera total: </strong>" . $atmTotal . " km²<br>"; //prueba para mostrar atmósfera total despues borrar
 echo "<strong> Atmosfera afectada: </strong>" . $atmAfectada . " km²<br>";  //prueba para mostrar atmósfera afectada despues borrar
 
-$recaudacion = number_format(calcularRecaudacion($atmTotal, $atmAfectada), 0, '', '.');
-$diferencia = number_format($costeTotal - calcularRecaudacion($atmTotal, $atmAfectada), 0, '', '.');
+$recaudacion = number_format(calcularRecaudacion($atmTotal, $atmAfectada), 0, '', '.');  //formatear recaudación
+$diferencia = number_format($costeTotal - calcularRecaudacion($atmTotal, $atmAfectada), 0, '', '.');  //formatear diferencia
 
 echo "<br><br>";
 echo "<strong>🐟 Recaudación solidaria esperada: </strong>" . $recaudacion . " €<br>";
